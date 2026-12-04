@@ -2,7 +2,6 @@
 // Chưa có VITE_LEAD_ENDPOINT → throw lỗi rõ ràng (form đang ở chế độ demo, chưa lưu lead thật).
 import { getFirstTouch } from './utm'
 import { cmsLeadEndpoint } from '../cms/content'
-import { cmsTrack } from '../cms/tracker'
 
 export async function submitLead({ name, phone, need = '', formLocation }) {
   const endpoint = import.meta.env.VITE_LEAD_ENDPOINT || cmsLeadEndpoint
@@ -38,10 +37,6 @@ export async function submitLead({ name, phone, need = '', formLocation }) {
   if (!res.ok || data.success === false) {
     throw new Error(data.error || `Gửi thông tin thất bại (${res.status}). Vui lòng thử lại.`)
   }
-  try {
-    cmsTrack('lead', formLocation) // dashboard CMS: chỉ ghi vị trí form, không gửi tên/SĐT
-  } catch {
-    /* bỏ qua */
-  }
+  // generate_lead + lead CMS: src/lib/analytics.js → pushGenerateLead (gọi ở LeadFormFields sau khi thành công)
   return data
 }

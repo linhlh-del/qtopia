@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import Container from '../components/ui/Container'
 import MediaFrame from '../components/ui/MediaFrame'
 import { formatNewsDate, getNewsHref, hasRealNews, isSampleNews, newsItems } from '../data/news'
+import { st } from '../cms/site-file'
 
 function ArrowIcon({ direction = 'right' }) {
   return (
@@ -106,12 +107,12 @@ export default function News() {
     <section id="tin-tuc" data-snap-section className="qtopia-news section-screen overflow-hidden bg-q-sand">
       <Container>
         <header className="text-center">
-          <p className="m-0 font-display text-xs font-bold uppercase tracking-[0.2em] text-q-lime-ink">Tin mới nhất</p>
+          <p className="m-0 font-display text-xs font-bold uppercase tracking-[0.2em] text-q-lime-ink">{st('Tin mới nhất')}</p>
           <h2 className="mt-2 font-display text-[length:calc(clamp(1.7rem,3.8vw,2.8rem)*var(--type-scale))] font-extrabold uppercase leading-tight tracking-wide text-q-navy">
-            Tin tức & sự kiện
+            {st('Tin tức & sự kiện')}
           </h2>
           <p className="news-subtitle mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-q-muted sm:text-base">
-            Cập nhật những thông tin mới nhất về QTOPIA.
+            {st('Cập nhật những thông tin mới nhất về QTOPIA.')}
           </p>
         </header>
 

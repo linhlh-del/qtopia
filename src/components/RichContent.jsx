@@ -9,6 +9,7 @@ import { CONTENT_UPDATED, PROJECT_ADDRESS, faqGroups, mapEmbedUrl, mapLinkUrl, s
 import { pages } from '../seo/site-meta'
 import { unitTypes } from '../data/unit-types'
 import { videosFor, ytEmbed, ytThumb } from '../data/videos'
+import { st } from '../cms/site-file'
 
 /* Nội dung chữ tĩnh của trang chủ đề (src/data/seo-content.js).
    Mọi thứ render thành HTML thuần (bảng, danh sách, <details>) để bản prerender có đủ chữ cho bot,
@@ -20,6 +21,8 @@ const pCls = 'my-4 text-base leading-[1.75] text-q-ink'
 const listCls = 'my-4 flex flex-col gap-2 pl-5 text-base leading-[1.75] text-q-ink'
 
 const plans = { 'q5-q6': q5q6FloorPlan, q7: q7FloorPlan }
+// Tiêu đề riêng theo domain (sites/<domain>/content.json)
+const AMENITIES_H2 = st('Chi tiết 29 tiện ích nội khu QTOPIA')
 
 /** Không cho xuống dòng ngay tại "–" giữa hai từ (vd. "Q5–Q6", "25–30 m²"): chèn word joiner U+2060 */
 const nb = (text) => text.replace(/(\S)–(\S)/g, '$1⁠–⁠$2')
@@ -137,7 +140,7 @@ function FloorTable({ plan, type }) {
 function Amenities({ descriptions, image, intro }) {
   return (
     <>
-      <h2 id={slugify('Chi tiết 29 tiện ích nội khu QTOPIA')} className={`${h2Cls} scroll-mt-28`}>Chi tiết 29 tiện ích nội khu QTOPIA</h2>
+      <h2 id={slugify(AMENITIES_H2)} className={`${h2Cls} scroll-mt-28`}>{AMENITIES_H2}</h2>
       {image ? (
         <figure className="my-6">
           <ZoomImage src={image.src} alt={image.alt} caption={image.caption} sizes="(min-width: 1024px) 56rem, 92vw" className="rounded-xl border border-q-navy/10 bg-white" />
@@ -153,7 +156,7 @@ function Amenities({ descriptions, image, intro }) {
       {amenityCatalog.map((zone) => (
         <div key={zone.id}>
           <h3 className={h3Cls}>
-            {zone.name} – {zone.markers.length} tiện ích
+            {st(`${zone.name} – ${zone.markers.length} tiện ích`)}
           </h3>
           <ul className="my-4 grid list-none gap-3 p-0 sm:grid-cols-2">
             {zone.markers.map((m) => (
@@ -261,7 +264,7 @@ function Videos({ path }) {
   if (!list.length) return null
   return (
     <>
-      <h2 id="video" className={`${h2Cls} scroll-mt-28`}>Video QTOPIA Phước Hải</h2>
+      <h2 id="video" className={`${h2Cls} scroll-mt-28`}>{st('Video QTOPIA Phước Hải')}</h2>
       <div className="my-6 grid gap-5 md:grid-cols-2">
         {list.map((v) => (
           <VideoFacade key={v.id} v={v} />
@@ -416,11 +419,11 @@ export default function RichContent({ path }) {
   const content = seoContent[path]
   if (!content) return null
   const faqs = content.faqs || []
-  const faqTitle = `Câu hỏi thường gặp: ${pages[path]?.breadcrumb} QTOPIA`
+  const faqTitle = st(`Câu hỏi thường gặp: ${pages[path]?.breadcrumb} QTOPIA`)
   const toc = [
     ...content.blocks.filter((b) => b.t === 'h2').map((b) => b.text),
     ...(content.blocks.some((b) => b.t === 'faqGroups') ? faqGroups.map((g) => g.title) : []),
-    ...(content.blocks.some((b) => b.t === 'amenities') ? ['Chi tiết 29 tiện ích nội khu QTOPIA'] : []),
+    ...(content.blocks.some((b) => b.t === 'amenities') ? [AMENITIES_H2] : []),
     ...(faqs.length ? [faqTitle] : []),
   ]
   // id bắt buộc: section-snap.js chỉ coi main > section[id] là section (section cao → cuộn tự do bên trong)

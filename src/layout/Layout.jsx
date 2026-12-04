@@ -9,7 +9,7 @@ import { ContactPopupProvider } from '../components/ContactPopup'
 import { initDelegatedTracking, loadGtm, trackPageView, trackScrollDepth, trackSectionViews, trackWebVitals } from '../lib/analytics'
 import { captureFirstTouch } from '../lib/utm'
 import { pauseOffscreenMotion } from '../lib/motion'
-import { cmsPageView, initCmsTracker } from '../cms/tracker'
+import { initCmsTracker } from '../cms/tracker'
 import { fitSections } from '../lib/fit-sections'
 import { sectionSnap } from '../lib/section-snap'
 
@@ -100,9 +100,9 @@ export default function Layout() {
     captureFirstTouch()
     loadGtm()
     // Dashboard CMS (online, lượt xem, click, lead): tracker nhẹ, gửi theo lô bằng sendBeacon; lỗi thì bỏ qua.
+    // Click / section_view / form_start / lead gửi từ src/lib/analytics.js (một chỗ) → tracker không tự nghe.
     try {
-      initCmsTracker({ clicks: true })
-      cmsPageView(window.location.pathname)
+      initCmsTracker({ clicks: false, sections: false })
     } catch {
       /* tracker lỗi không ảnh hưởng trang */
     }
@@ -114,10 +114,9 @@ export default function Layout() {
     }
   }, [])
 
-  // mỗi route: page_view (SPA), scroll_depth, section_view
+  // mỗi route: virtual_page_view (SPA) + lượt xem CMS, scroll_depth, section_view
   useEffect(() => {
-    trackPageView({ page_path: pathname, page_title: document.title })
-    cmsPageView(pathname)
+    trackPageView(pathname)
     const stopScroll = trackScrollDepth()
     const stopSections = trackSectionViews()
     const stopMotion = pauseOffscreenMotion()

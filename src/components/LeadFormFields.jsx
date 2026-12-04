@@ -2,7 +2,7 @@ import { useId, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { leadFormContent, unitTypeInfo } from '../data/project'
 import { submitLead } from '../lib/lead'
-import { track } from '../lib/analytics'
+import { pushGenerateLead } from '../lib/analytics'
 
 // Số di động Việt Nam: 03/05/07/08/09 + 8 số (hoặc +84 / 84)
 const VN_PHONE = /^(?:\+?84|0)(?:3|5|7|8|9)\d{8}$/
@@ -49,10 +49,11 @@ export default function LeadFormFields({ formLocation, onSuccess, submitLabel = 
     setStatus('sending')
     setMessage('')
     try {
-      await submitLead({ ...values, formLocation })
+      const data = await submitLead({ ...values, formLocation })
       setStatus('success')
+      // Chỉ khi endpoint xác nhận thành công. Không gửi tên; SĐT dạng E.164 chỉ trong user_data rồi xoá ngay.
+      pushGenerateLead({ form: formRef.current, formLocation, apartmentType: values.need, phone: values.phone, leadId: data?.id || data?.lead_id })
       setValues({ name: '', phone: '', need: '' })
-      track('generate_lead', { form_location: formLocation }) // không gửi tên / SĐT vào analytics
       onSuccess?.()
       // Chuyển sang trang cảm ơn; đóng popup nếu form nằm trong <dialog>.
       formRef.current?.closest('dialog')?.close()
@@ -64,7 +65,7 @@ export default function LeadFormFields({ formLocation, onSuccess, submitLabel = 
   }
 
   return (
-    <form ref={formRef} onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
+    <form ref={formRef} onSubmit={handleSubmit} noValidate data-form-type={formLocation} className="flex flex-col gap-4">
       <div className="flex flex-col gap-1.5">
         <label htmlFor={`${uid}-name`} className={labelCls}>
           Họ và tên <span className={errCls}>*</span>

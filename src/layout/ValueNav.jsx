@@ -110,7 +110,7 @@ export default function ValueNav() {
                   to={it.to}
                   onClick={() => setExplore(false)}
                   data-cta-name={`value_nav_${it.key}`}
-                  data-cta-location="sticky_bar_explore"
+                  data-cta-location="floating"
                   aria-current={active === it.id ? 'true' : undefined}
                   className={`flex min-h-12 items-center gap-3 rounded-2xl border px-4 font-display text-sm font-semibold no-underline ${
                     active === it.id ? 'border-q-lime bg-white/10 text-q-lime' : 'border-white/15 text-white'
@@ -138,7 +138,7 @@ export default function ValueNav() {
             </button>
           </li>
           {isFilled(siteMeta.hotline) && siteMeta.hotlineHref ? <li>
-            <a href={siteMeta.hotlineHref} data-cta-location="sticky_bar" aria-label="Gọi hotline tư vấn" className={`${barItem} text-white`}>
+            <a href={siteMeta.hotlineHref} data-cta-location="floating" aria-label="Gọi hotline tư vấn" className={`${barItem} text-white`}>
               <Icon name="phone" size={24} />
             </a>
           </li> : null}
@@ -147,7 +147,7 @@ export default function ValueNav() {
               href={siteMeta.zalo}
               target="_blank"
               rel="noopener"
-              data-cta-location="sticky_bar"
+              data-cta-location="floating"
               aria-label="Chat Zalo với tư vấn viên"
               className={`${barItem} border-x border-white/10 text-white`}
             >
@@ -159,7 +159,7 @@ export default function ValueNav() {
               type="button"
               onClick={() => popup.open('sticky_bar')}
               data-cta-name="sticky_price"
-              data-cta-location="sticky_bar"
+              data-cta-location="floating"
               aria-label="Nhận thông tin dự án"
               className="cta-fx flex h-full min-h-[calc(var(--bar-h)-1px)] w-full cursor-pointer items-center justify-center border-0 bg-[var(--cta-form)] text-white"
             >

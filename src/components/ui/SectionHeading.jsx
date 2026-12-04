@@ -1,6 +1,11 @@
+import { st } from '../../cms/site-file'
+
 // Nhãn section: <h2> chứa TỪ KHOÁ nhưng hiển thị dạng chữ nhỏ màu xanh lá (không còn tiêu đề lớn
 // nhiều chữ). `lead` là một câu ngắn trả lời thẳng câu hỏi chính của section.
-export default function SectionHeading({ label, lead, align = 'left', light = false, className = '' }) {
+export default function SectionHeading({ label: rawLabel, lead: rawLead, align = 'left', light = false, className = '' }) {
+  // Tiêu đề / tagline riêng theo domain (sites/<domain>/content.json)
+  const label = st(rawLabel)
+  const lead = st(rawLead)
   const alignCls = align === 'center' ? 'items-center text-center' : 'items-start text-left'
   return (
     <div className={`flex flex-col gap-2 ${alignCls} ${className}`}>

@@ -142,7 +142,7 @@ export default function FloatingButtons() {
         title="Lên đầu trang"
         tabIndex={mobileTop ? 0 : -1}
         data-cta-name="back_to_top"
-        data-cta-location="floating_mobile"
+        data-cta-location="floating"
         className={`${fab} fixed bottom-[calc(var(--bar-h)+0.75rem)] right-4 z-30 bg-white !text-q-navy ring-1 ring-q-navy/15 lg:hidden ${mobileTopCls}`}
       >
         <Icon name="up" size={22} />

@@ -1,4 +1,5 @@
 import { cmsSeo } from "../cms/content";
+import { siteSeo } from "../cms/site-file";
 import { hasRealNews, isSampleNews, newsItems } from "../data/news";
 
 /* ============================================================
@@ -377,6 +378,20 @@ for (const [path, meta] of Object.entries(pages)) {
   }
   if (o.title && meta.ogTitle) meta.ogTitle = o.title;
   if (o.ogImage) meta.ogImage = o.ogImage;
+}
+
+// SEO riêng của domain vệ tinh (sites/<domain>/content.json) thắng CMS chung — xem src/cms/site-file.js
+for (const [path, meta] of Object.entries(pages)) {
+  const s = siteSeo(path);
+  if (s.title) {
+    meta.title = s.title;
+    if (meta.ogTitle) meta.ogTitle = s.ogTitle || s.title;
+  }
+  if (s.description) {
+    meta.description = s.description;
+    if (meta.ogDescription) meta.ogDescription = s.ogDescription || s.description;
+  }
+  if (s.h1 && meta.h1) meta.h1 = s.h1;
 }
 
 /** Trang con theo chủ đề (liên kết nội bộ ở footer + CTA trong section) */

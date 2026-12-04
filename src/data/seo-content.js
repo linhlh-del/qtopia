@@ -25,6 +25,7 @@ import { legalFaqs, p1Content, p1FaqGroups } from './seo-content-p1'
 /** Toạ độ dự án theo Google Maps (điểm "Dự án Q Topia Phước Hải") — xác nhận lại với CĐT. */
 import { PROJECT_GEO, mapEmbedUrl, mapLinkUrl } from './geo'
 import { registerSeoContent } from '../seo/content-registry'
+import { applyHeadings } from '../cms/site-file'
 export { PROJECT_GEO, mapEmbedUrl, mapLinkUrl }
 export const PROJECT_ADDRESS =
   'Mặt tiền đường Võ Thị Sáu (Tỉnh lộ 44A), xã Phước Hải, TP. Hồ Chí Minh (trước đây là thị trấn Phước Hải, huyện Đất Đỏ, tỉnh Bà Rịa – Vũng Tàu)'
@@ -838,6 +839,10 @@ export const seoContent = {
   '/faq': faqPage,
   ...p1Content,
 }
+
+// Tiêu đề H2/H3, câu hỏi FAQ riêng theo domain (sites/<domain>/content.json) — trước khi JSON-LD đọc
+applyHeadings(seoContent)
+applyHeadings(faqGroups)
 
 /** Danh sách FAQ dùng cho FAQPage JSON-LD của từng trang (khớp nội dung hiển thị). */
 export function pageFaqs(path) {

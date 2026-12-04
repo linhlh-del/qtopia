@@ -3,6 +3,8 @@ import LeadFormFields from './LeadFormFields'
 import Icon from './ui/Icons'
 import Img from './ui/Img'
 import { leadFormContent } from '../data/project'
+import { st } from '../cms/site-file'
+import { trackPopupOpen } from '../lib/analytics'
 
 const Ctx = createContext({ open: () => {} })
 export const useContactPopup = () => useContext(Ctx)
@@ -27,6 +29,7 @@ export function ContactPopupProvider({ autoOpen = true, children }) {
     setSource(from)
     setSession((n) => n + 1)
     dlg.showModal()
+    trackPopupOpen(from)
     try {
       sessionStorage.setItem(SEEN_KEY, '1')
     } catch {
@@ -99,7 +102,7 @@ export function ContactPopupProvider({ autoOpen = true, children }) {
           <div className="p-5 sm:p-7">
             <span className="section-label">Đăng ký tư vấn</span>
             <h2 id="popup-title" className="mt-2 font-display text-xl font-extrabold text-q-navy">
-              Nhận thông tin QTOPIA
+              {st('Nhận thông tin QTOPIA')}
             </h2>
             <p className="mb-4 mt-1.5 text-sm text-q-muted">Để lại thông tin, chuyên viên sẽ liên hệ sớm nhất.</p>
             <LeadFormFields key={session} formLocation={source} showNeed />

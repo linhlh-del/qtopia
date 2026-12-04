@@ -16,6 +16,7 @@
    ============================================================ */
 import { applyList, inLists } from './lists-core'
 import { CMS_LISTS } from './lists'
+import { applyHeadings } from './site-file'
 
 const files = import.meta.glob('../generated/cms-content.json', { eager: true, import: 'default' })
 export const cms = Object.values(files)[0] || {}
@@ -73,6 +74,8 @@ export function registerCms(name, obj) {
   apply(cms.texts, text)
   apply(cms.settings, text)
   apply(cms.images, (v) => v?.src || undefined)
+  // Tiêu đề riêng của domain (sites/<domain>/content.json) thắng CMS chung — so theo giá trị mặc định
+  applyHeadings(obj, cmsDefaults[name])
   return obj
 }
 

@@ -19,7 +19,8 @@ npm run serve      # phục vụ dist/ giống hosting thật (thư mục tĩnh 
 | Tên miền | `sites/<domain>/site.env` → `VITE_SITE_URL` | 6 domain, mỗi domain một bản build riêng (`npm run build:sites` / `build:release`). `qtopia.rever.io.vn` 301 về `canho-qtopia.vn` — xem `deploy/DEPLOY.md` |
 | Hotline, Zalo, địa chỉ, email | `src/data/project.js` → `siteMeta` | Giá trị placeholder tự bị loại khỏi JSON-LD và footer (`src/lib/filled.js`) |
 | Endpoint lead | `VITE_LEAD_ENDPOINT` | Chưa có thì form báo lỗi demo (không giả thành công) |
-| GTM / GA4 | `VITE_GTM_ID` | Thêm trigger History Change nếu muốn dùng `page_view` của GTM thay cho event `page_view` thủ công |
+| Nội dung riêng domain vệ tinh | `sites/<domain>/content.json` | Title / description / H1 / H2 / H3 / tagline riêng mỗi vệ tinh (domain chính `qtopialiving.vn` không có file → giữ nguyên). Xem `src/cms/site-file.js` |
+| GTM / GA4 / Search Console | `sites/<domain>/site.env` → `VITE_GTM_ID`, `VITE_GSC_VERIFICATION` | dataLayer (`virtual_page_view`, `generate_lead`…) và container import: `deploy/TRACKING-SETUP.md`, `deploy/gtm-qtopia-import.json` |
 | Địa chỉ hành chính | `siteMeta.address` | Đối chiếu đơn vị hành chính hiện hành (đã sáp nhập 2025) trước khi điền |
 | Tin tức | `newsItems` | Đang là bản mẫu minh hoạ |
 | Bản đồ vị trí | `locationContent.mapImage` | Đang để `null` → trang hiện khung trống |

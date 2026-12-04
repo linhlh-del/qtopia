@@ -1,6 +1,8 @@
 /* Dữ liệu 4 loại căn QTOPIA: dùng chung cho /mat-bang (khối tóm tắt) và các trang /can-ho/* (trang chi tiết).
    Mô tả công năng viết theo đúng bản vẽ layout trong public/images/layouts (đã đối chiếu từng ảnh).
    slug / path: đường dẫn trang chi tiết; type: khoá trong unitTypeInfo + dữ liệu mặt bằng. */
+import { applyHeadings } from '../cms/site-file'
+
 const raw = [
     {
             title: 'Căn AMA Studio (25–30 m² sử dụng)',
@@ -112,5 +114,6 @@ const meta = [
   { slug: '3pn-aria', type: 'aria-3pn', short: 'ARIA 3PN' },
 ]
 
-export const unitTypes = raw.map((u, i) => ({ ...u, ...meta[i], path: `/can-ho/${meta[i].slug}` }))
+// Tiêu đề riêng theo domain (sites/<domain>/content.json) — xem src/cms/site-file.js
+export const unitTypes = applyHeadings(raw.map((u, i) => ({ ...u, ...meta[i], path: `/can-ho/${meta[i].slug}` })))
 export const unitByPath = Object.fromEntries(unitTypes.map((u) => [u.path, u]))
