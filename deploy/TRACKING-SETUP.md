@@ -2,14 +2,14 @@
 
 Cập nhật 04/12/2026. Theo mẫu Palm River (`palm-river-mkt/deploy/TRACKING-SETUP.md`).
 
-| Domain | Vai trò | GTM (site.env) | GA4 |
+| Domain | Vai trò | GTM (site.env) | GA4 (ManhPL 77196470) |
 | --- | --- | --- | --- |
-| `qtopialiving.vn` | Domain chính (nội dung gốc) | GTM-53PXRLRW | chưa có → `G-XXXXXXXXXX` |
-| `canho-qtopia.vn` | Vệ tinh: người chọn mua căn hộ | GTM-PHFVBLCL | `G-Y9NFTDSE57` (đang nằm trong `.env.production`, cần xác nhận) |
-| `qtopialiving.com` | Vệ tinh: second home / sống cuối tuần | GTM-PQP4TJ2X | chưa có |
-| `qtopiaresidence.vn` | Vệ tinh: ngôi nhà thứ hai cho gia đình | GTM-TGRF8KW5 | chưa có |
-| `qtopiaresortcity.vn` | Vệ tinh: tiện ích nghỉ dưỡng (resort city) | GTM-5HMP5JH9 | chưa có |
-| `qtopiaseaside.vn` | Vệ tinh: ven biển, vị trí & kết nối | GTM-5HW5ZKMG | chưa có |
+| `qtopialiving.vn` | Domain chính (nội dung gốc) | GTM-53PXRLRW | `G-R9L00H2VL1` |
+| `canho-qtopia.vn` | Vệ tinh: người chọn mua căn hộ | GTM-PHFVBLCL | `G-WW3QPXDLZ1` *(đã xác nhận `G-Y9NFTDSE57` là của `qtopia.rever.io.vn`)* |
+| `qtopialiving.com` | Vệ tinh: second home / sống cuối tuần | GTM-PQP4TJ2X | `G-TKKHER8QDD` |
+| `qtopiaresidence.vn` | Vệ tinh: ngôi nhà thứ hai cho gia đình | GTM-TGRF8KW5 | `G-FYB579QS43` |
+| `qtopiaresortcity.vn` | Vệ tinh: tiện ích nghỉ dưỡng (resort city) | GTM-5HMP5JH9 | `G-TBRK81J8CM` |
+| `qtopiaseaside.vn` | Vệ tinh: ven biển, vị trí & kết nối | GTM-5HW5ZKMG | `G-XD0KB9MPZS` |
 
 - Code site **chỉ** `window.dataLayer.push` (`src/lib/analytics.js`). GA4 / Google Ads cấu hình **trong GTM**. `VITE_GA4_ID` trong `sites/<domain>/site.env` để trống (đã có GTM, gắn GA4 thẳng sẽ đếm trùng).
 - Snippet GTM được chèn vào `<head>` lúc build (`scripts/cms-head.mjs`, mã lấy theo thứ tự: CMS "Thẻ head & tracking" của domain → CMS tất cả domain → `VITE_GTM_ID` trong site.env). Không đổi cơ chế tải.

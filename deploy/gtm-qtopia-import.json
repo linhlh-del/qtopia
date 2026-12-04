@@ -918,8 +918,7 @@
           "100"
         ],
         "tagFiringOption": "ONCE_PER_EVENT",
-        "notes": "Pause cho tới khi có tài khoản Google Ads (CONST - Google Ads ID).",
-        "paused": true
+        "notes": "Google Ads tag cho QTOPIA (AW-18110702521, tách biệt conversion action riêng với Palm River)."
       },
       {
         "accountId": "0",
@@ -959,12 +958,12 @@
           {
             "type": "TEMPLATE",
             "key": "conversionId",
-            "value": "XXXXXXXXXX"
+            "value": "18110702521"
           },
           {
             "type": "TEMPLATE",
             "key": "conversionLabel",
-            "value": "REPLACE_LEAD_LABEL"
+            "value": "4SAYCPzC9MQdELnH7btD"
           },
           {
             "type": "BOOLEAN",
@@ -1001,8 +1000,7 @@
           "102"
         ],
         "tagFiringOption": "ONCE_PER_EVENT",
-        "notes": "orderId = transaction_id để loại trùng. Bật Enhanced Conversions: Include user-provided data → Manual → Phone = {{DLV - user_data.phone_number}} (E.164).",
-        "paused": true
+        "notes": "QTOPIA - Lead Form (AW-18110702521). orderId = transaction_id để loại trùng. Bật Enhanced Conversions: Include user-provided data → Manual → Phone = {{DLV - user_data.phone_number}} (E.164)."
       },
       {
         "accountId": "0",
@@ -1014,12 +1012,12 @@
           {
             "type": "TEMPLATE",
             "key": "conversionId",
-            "value": "XXXXXXXXXX"
+            "value": "18110702521"
           },
           {
             "type": "TEMPLATE",
             "key": "conversionLabel",
-            "value": "REPLACE_CALL_LABEL"
+            "value": "ZyM-CP_C9MQdELnH7btD"
           },
           {
             "type": "BOOLEAN",
@@ -1051,8 +1049,7 @@
           "103"
         ],
         "tagFiringOption": "ONCE_PER_EVENT",
-        "paused": true,
-        "notes": "Tạo conversion 'Click gọi' (Secondary) trong Google Ads, dán label rồi bỏ Pause."
+        "notes": "QTOPIA - Click Gọi (Secondary, AW-18110702521)."
       },
       {
         "accountId": "0",
@@ -1064,12 +1061,12 @@
           {
             "type": "TEMPLATE",
             "key": "conversionId",
-            "value": "XXXXXXXXXX"
+            "value": "18110702521"
           },
           {
             "type": "TEMPLATE",
             "key": "conversionLabel",
-            "value": "REPLACE_ZALO_LABEL"
+            "value": "f31TCILD9MQdELnH7btD"
           },
           {
             "type": "BOOLEAN",
@@ -1101,8 +1098,7 @@
           "104"
         ],
         "tagFiringOption": "ONCE_PER_EVENT",
-        "paused": true,
-        "notes": "Tạo conversion 'Click Zalo' (Secondary) trong Google Ads, dán label rồi bỏ Pause."
+        "notes": "QTOPIA - Click Zalo (Secondary, AW-18110702521)."
       }
     ],
     "trigger": [
@@ -1586,10 +1582,10 @@
           {
             "type": "TEMPLATE",
             "key": "value",
-            "value": "G-XXXXXXXXXX"
+            "value": "G-R9L00H2VL1"
           }
         ],
-        "notes": "Measurement ID mặc định khi hostname không có trong bảng \"LT - GA4 ID theo hostname\". Dán ID thật (G-…) của property QTOPIA."
+        "notes": "Measurement ID mặc định (qtopialiving.vn) khi hostname không có trong bảng \"LT - GA4 ID theo hostname\"."
       },
       {
         "accountId": "0",
@@ -1601,10 +1597,10 @@
           {
             "type": "TEMPLATE",
             "key": "value",
-            "value": "AW-XXXXXXXXXX"
+            "value": "AW-18110702521"
           }
         ],
-        "notes": "Chưa có tài khoản Google Ads cho QTOPIA: dán AW-… rồi bỏ Pause các tag Google Ads."
+        "notes": "Tài khoản Google Ads REVER (319-823-1007 / AW-18110702521) dùng conversion action riêng cho QTOPIA."
       },
       {
         "accountId": "0",
@@ -2157,7 +2153,7 @@
                   {
                     "type": "TEMPLATE",
                     "key": "value",
-                    "value": "G-Y9NFTDSE57"
+                    "value": "G-WW3QPXDLZ1"
                   }
                 ]
               },
@@ -2172,7 +2168,7 @@
                   {
                     "type": "TEMPLATE",
                     "key": "value",
-                    "value": "G-Y9NFTDSE57"
+                    "value": "G-WW3QPXDLZ1"
                   }
                 ]
               },
@@ -2187,7 +2183,22 @@
                   {
                     "type": "TEMPLATE",
                     "key": "value",
-                    "value": "G-XXXXXXXXXX"
+                    "value": "G-R9L00H2VL1"
+                  }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "key",
+                    "value": "www.qtopialiving.vn"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "value",
+                    "value": "G-R9L00H2VL1"
                   }
                 ]
               },
@@ -2202,7 +2213,22 @@
                   {
                     "type": "TEMPLATE",
                     "key": "value",
-                    "value": "G-XXXXXXXXXX"
+                    "value": "G-TKKHER8QDD"
+                  }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "key",
+                    "value": "www.qtopialiving.com"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "value",
+                    "value": "G-TKKHER8QDD"
                   }
                 ]
               },
@@ -2217,7 +2243,22 @@
                   {
                     "type": "TEMPLATE",
                     "key": "value",
-                    "value": "G-XXXXXXXXXX"
+                    "value": "G-FYB579QS43"
+                  }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "key",
+                    "value": "www.qtopiaresidence.vn"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "value",
+                    "value": "G-FYB579QS43"
                   }
                 ]
               },
@@ -2232,7 +2273,22 @@
                   {
                     "type": "TEMPLATE",
                     "key": "value",
-                    "value": "G-XXXXXXXXXX"
+                    "value": "G-TBRK81J8CM"
+                  }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "key",
+                    "value": "www.qtopiaresortcity.vn"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "value",
+                    "value": "G-TBRK81J8CM"
                   }
                 ]
               },
@@ -2247,14 +2303,29 @@
                   {
                     "type": "TEMPLATE",
                     "key": "value",
-                    "value": "G-XXXXXXXXXX"
+                    "value": "G-XD0KB9MPZS"
+                  }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "key",
+                    "value": "www.qtopiaseaside.vn"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "value",
+                    "value": "G-XD0KB9MPZS"
                   }
                 ]
               }
             ]
           }
         ],
-        "notes": "Mỗi domain một data stream (hoặc property) GA4. G-Y9NFTDSE57 là mã đang có trong .env.production (bản build đơn, canho-qtopia.vn) — xác nhận lại. G-XXXXXXXXXX = chưa có, tạo stream rồi dán."
+        "notes": "Đã điền đầy đủ Measurement ID thật từ GA4 account ManhPL (77196470) cho cả 6 domain (gồm cả www). G-Y9NFTDSE57 là của qtopia.rever.io.vn nên đã thay bằng G-WW3QPXDLZ1 cho canho-qtopia.vn."
       }
     ],
     "builtInVariable": [
