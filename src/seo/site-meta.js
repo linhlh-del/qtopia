@@ -455,6 +455,14 @@ export const hiddenPages = {
   },
 };
 
+/* Domain phụ dùng CHUNG tin tức với qtopialiving.vn (cùng danh sách bài) → /tin-tuc và /tin-tuc/:id noindex, follow,
+   không vào sitemap để Google không coi là nội dung trùng. Bật bằng VITE_NEWS_NOINDEX=1 trong sites/<domain>/site.env;
+   bỏ dòng đó khi domain có tin tức riêng. (Khác VITE_NOINDEX=1 — cờ đó noindex TOÀN site.) */
+export const isNewsPath = (path) => path === "/tin-tuc" || path.startsWith("/tin-tuc/");
+if (import.meta.env?.VITE_NEWS_NOINDEX === "1") {
+  for (const [path, page] of Object.entries(pages)) if (isNewsPath(path)) page.noindex = true;
+}
+
 export const routes = Object.keys(pages);
 /** Route được index (đưa vào sitemap) */
 export const indexableRoutes = routes.filter((r) => !pages[r].noindex);

@@ -42,6 +42,8 @@ export function readSiteEnv(root, site) {
   if (env.VITE_GTM_ID && !/^GTM-[A-Z0-9]{4,10}$/.test(env.VITE_GTM_ID)) throw new Error(`${file}: VITE_GTM_ID sai định dạng (GTM-XXXXXXX): ${env.VITE_GTM_ID}`)
   // Cờ noindex riêng từng domain (tránh kế thừa giữa các site khi build liên tiếp)
   env.VITE_NOINDEX = (env.VITE_NOINDEX || '').trim()
+  // noindex riêng trang tin tức (tin dùng chung với domain chính), cũng không kế thừa giữa các site
+  env.VITE_NEWS_NOINDEX = (env.VITE_NEWS_NOINDEX || '').trim()
   return env
 }
 
