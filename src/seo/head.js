@@ -20,7 +20,8 @@ function imageMimeType(src) {
 
 export function headTags(path) {
   const m = pageMeta(path)
-  const hidden = Boolean(hiddenPages[path] || m.noindex)
+  const siteNoindex = import.meta.env.VITE_NOINDEX === '1'
+  const hidden = Boolean(siteNoindex || hiddenPages[path] || m.noindex)
   const url = absUrl(path)
   const imageSrc = m.ogImage || '/images/og-qtopia-trang-chu.webp'
   const image = absAsset(imageSrc)

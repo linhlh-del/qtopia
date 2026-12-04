@@ -15,11 +15,26 @@ const dist = resolve(dirname(fileURLToPath(import.meta.url)), '..', process.env.
 // Kiểm tra đúng các URL được index: đọc từ sitemap.xml (trang noindex như bài mẫu không nằm trong đó).
 const sitemapXml = existsSync(join(dist, 'sitemap.xml')) ? readFileSync(join(dist, 'sitemap.xml'), 'utf8') : ''
 const pages = [...sitemapXml.matchAll(/<loc>https?:\/\/[^/<]+(\/[^<]*)<\/loc>/g)].map((m) => m[1].replace(/\/+$/, '') || '/')
-if (!pages.length) {
+const fileOf = (p) => join(dist, p === '/' ? 'index.html' : `${p.slice(1)}/index.html`)
+
+// Site phụ đang đặt VITE_NOINDEX=1: sitemap rỗng có chủ đích, kiểm tra xác nhận thẻ noindex & robots.txt
+const homeHtml = existsSync(fileOf('/')) ? readFileSync(fileOf('/'), 'utf8') : ''
+const isSiteNoindex = !pages.length && /name="robots" content="noindex, follow"/.test(homeHtml)
+if (!pages.length && !isSiteNoindex) {
   console.log('  ✗ không đọc được URL nào từ dist/sitemap.xml — chạy npm run build trước')
   process.exit(1)
 }
-const fileOf = (p) => join(dist, p === '/' ? 'index.html' : `${p.slice(1)}/index.html`)
+if (isSiteNoindex) {
+  let noindexErrors = 0
+  const nErr = (p, m) => (noindexErrors++, console.log(`  ✗ [${p}] ${m}`))
+  if (/rel="canonical"/.test(homeHtml)) nErr('/', 'site noindex không nên có canonical')
+  const robots = existsSync(join(dist, 'robots.txt')) ? readFileSync(join(dist, 'robots.txt'), 'utf8') : ''
+  if (/Disallow:\s*\/\s*$/m.test(robots)) nErr('robots', 'không Disallow: / để Googlebot đọc được thẻ noindex')
+  if (!existsSync(join(dist, '404.html'))) nErr('404', 'thiếu 404.html')
+  for (const f of ['favicon.ico', 'icons/favicon-48.png', 'icons/apple-touch-icon.png', 'site.webmanifest']) if (!existsSync(join(dist, f))) nErr('assets', `thiếu ${f}`)
+  console.log(noindexErrors ? `\n[noindex] ${noindexErrors} lỗi` : '\n[noindex] Đạt: 0 lỗi (site phụ đang noindex, follow; sitemap rỗng)')
+  process.exit(noindexErrors ? 1 : 0)
+}
 
 let errors = 0
 let warns = 0

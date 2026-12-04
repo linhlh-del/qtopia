@@ -40,6 +40,8 @@ export function readSiteEnv(root, site) {
   // GTM riêng từng domain: tương tự, không kế thừa container của domain khác
   env.VITE_GTM_ID = (env.VITE_GTM_ID || '').trim()
   if (env.VITE_GTM_ID && !/^GTM-[A-Z0-9]{4,10}$/.test(env.VITE_GTM_ID)) throw new Error(`${file}: VITE_GTM_ID sai định dạng (GTM-XXXXXXX): ${env.VITE_GTM_ID}`)
+  // Cờ noindex riêng từng domain (tránh kế thừa giữa các site khi build liên tiếp)
+  env.VITE_NOINDEX = (env.VITE_NOINDEX || '').trim()
   return env
 }
 

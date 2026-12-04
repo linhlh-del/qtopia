@@ -57,12 +57,16 @@ for (const r of Object.keys(hiddenPages).filter((p) => p !== '/404')) write(file
 write('404.html', await page('/404'))
 
 /* ---------- sitemap.xml + robots.txt ---------- */
+const siteNoindex = env.VITE_NOINDEX === '1'
 const lastmod = new Date().toISOString().slice(0, 10)
-const urls = indexableRoutes
-  .map((r) => `  <url><loc>${absUrl(r)}</loc><lastmod>${lastmod}</lastmod><changefreq>${pages[r].changefreq || 'monthly'}</changefreq><priority>${(pages[r].priority ?? 0.5).toFixed(1)}</priority></url>`)
-  .join('\n')
-write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`)
-write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`)
+const urls = siteNoindex
+  ? ''
+  : indexableRoutes
+      .map((r) => `  <url><loc>${absUrl(r)}</loc><lastmod>${lastmod}</lastmod><changefreq>${pages[r].changefreq || 'monthly'}</changefreq><priority>${(pages[r].priority ?? 0.5).toFixed(1)}</priority></url>`)
+      .join('\n')
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}${urls ? '\n' : ''}</urlset>\n`)
+// Lưu ý: site noindex vẫn Allow: / để Googlebot crawl và đọc được thẻ <meta name="robots" content="noindex, follow">
+write('robots.txt', siteNoindex ? `User-agent: *\nAllow: /\n` : `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`)
 
 /* ---------- cms-schema.json: CMS đọc để biết trường nào sửa được (CORS * cấu hình ở nginx/vercel) ---------- */
 write('cms-schema.json', JSON.stringify(buildCmsSchema({ pageDefaults, routes, siteUrl: SITE_URL, leadEndpoint: env.VITE_LEAD_ENDPOINT || '', domains: cmsDomains(root) }), null, 2) + '\n')
