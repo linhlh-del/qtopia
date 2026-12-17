@@ -5,10 +5,12 @@ import { useContactPopup } from '../components/ContactPopup'
 import { formatNewsDate, getNewsHref, hasRealNews, isSampleNews, newsItems, parseNewsBody } from '../data/news'
 import NotFound from './NotFound'
 
-function ArticleBody({ body }) {
-  const blocks = parseNewsBody(body)
+function ArticleBody({ body, blocks = parseNewsBody(body) }) {
   if (!blocks.length) return <p className="m-0 text-justify">Nội dung chi tiết của bài viết sẽ được cập nhật sau.</p>
   return blocks.map((b, i) => {
+    if (b.type === 'img') {
+      return <img key={b.src} src={b.src} alt={b.alt} width={b.width} height={b.height} loading="lazy" className="h-auto w-full rounded-xl" />
+    }
     const key = `${i}-${b.text.slice(0, 24)}`
     if (b.type === 'h2') {
       return (
@@ -100,7 +102,7 @@ export default function NewsDetail() {
             <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-12">
               <div className="min-w-0">
                 <div className="space-y-5 text-base leading-[1.85] text-q-ink">
-                  {article.body ? <ArticleBody body={article.body} /> : <p className="m-0 text-justify">{article.excerpt}</p>}
+                  {article.body || article.blocks ? <ArticleBody body={article.body} blocks={article.blocks} /> : <p className="m-0 text-justify">{article.excerpt}</p>}
                 </div>
 
                 {article.cta ? (
@@ -113,10 +115,21 @@ export default function NewsDetail() {
                       data-cta-location={article.id}
                       className="btn-base btn-primary mt-4"
                     >
-                      Đăng ký nhận thông tin
+                      {article.ctaLabel || 'Đăng ký nhận thông tin'}
                     </button>
                   </div>
                 ) : null}
+
+                {article.sources?.length > 0 && (
+                  <section className="mt-8 text-q-navy">
+                    <h2 className="font-display text-xl font-bold">Nguồn tham khảo</h2>
+                    <ul className="mt-4 list-disc space-y-3 pl-5 text-sm leading-relaxed">
+                      {article.sources.map(({ href, text }) => (
+                        <li key={href}><a href={href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-q-blue">{text}</a></li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
 
                 {article.sourceUrl ? (
                   <p className="mt-6 text-sm text-q-muted">
