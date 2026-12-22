@@ -5,11 +5,25 @@ import { useContactPopup } from '../components/ContactPopup'
 import { formatNewsDate, getNewsHref, hasRealNews, isSampleNews, newsItems, parseNewsBody } from '../data/news'
 import NotFound from './NotFound'
 
+function ArticleFigure({ caption, children }) {
+  if (!caption) return children
+  return (
+    <figure className="m-0">
+      {children}
+      <figcaption className="mt-2 text-center text-sm leading-relaxed text-q-muted">{caption}</figcaption>
+    </figure>
+  )
+}
+
 function ArticleBody({ body, blocks = parseNewsBody(body) }) {
   if (!blocks.length) return <p className="m-0 text-justify">Nội dung chi tiết của bài viết sẽ được cập nhật sau.</p>
   return blocks.map((b, i) => {
     if (b.type === 'img') {
-      return <img key={b.src} src={b.src} alt={b.alt} width={b.width} height={b.height} loading="lazy" className="h-auto w-full rounded-xl" />
+      return (
+        <ArticleFigure key={b.src} caption={b.caption}>
+          <img src={b.src} alt={b.alt} width={b.width} height={b.height} loading="lazy" className="h-auto w-full rounded-xl" />
+        </ArticleFigure>
+      )
     }
     const key = `${i}-${b.text.slice(0, 24)}`
     if (b.type === 'h2') {
@@ -90,14 +104,16 @@ export default function NewsDetail() {
               <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-q-muted">{article.excerpt}</p>
             </div>
 
-            <MediaFrame
-              src={article.image}
-              alt={alt}
-              ratio="16 / 9"
-              priority
-              note={sample ? 'Khung ảnh demo' : 'Ảnh sẽ được cập nhật'}
-              className="mt-8 overflow-hidden rounded-xl border border-q-navy/10 shadow-soft sm:mt-10"
-            />
+            <ArticleFigure caption={article.imageCaption}>
+              <MediaFrame
+                src={article.image}
+                alt={alt}
+                ratio="16 / 9"
+                priority
+                note={sample ? 'Khung ảnh demo' : 'Ảnh sẽ được cập nhật'}
+                className="mt-8 overflow-hidden rounded-xl border border-q-navy/10 shadow-soft sm:mt-10"
+              />
+            </ArticleFigure>
 
             <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-12">
               <div className="min-w-0">

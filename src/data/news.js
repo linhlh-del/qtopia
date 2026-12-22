@@ -1,5 +1,6 @@
 import { registerCms } from "../cms/content";
 import highwayArticle from "./newsHighway.json";
+import tourismArticle from "./newsTourism.json";
 
 // Dữ liệu cho carousel, trang danh sách và trang chi tiết Tin tức. Mọi trường chữ và ảnh sửa được trên CMS.
 // Muốn thêm/bớt bài: sửa mảng này trong code (CMS giữ nguyên số bài).
@@ -387,7 +388,7 @@ amenitiesArticle.image = amenitiesCover;
 
 // Add domain-specific news after applying the existing CMS array indices.
 if (import.meta.env?.VITE_SITE_URL === "https://qtopialiving.vn") {
-  newsItems.unshift(highwayArticle);
+  newsItems.unshift(tourismArticle, highwayArticle);
 }
 
 export const getNewsHref = (id) => `/tin-tuc/${id}`;
