@@ -40,9 +40,16 @@ function ArticleBody({ body, blocks = parseNewsBody(body) }) {
         </h3>
       )
     }
+    const linkStart = b.linkText ? b.text.indexOf(b.linkText) : -1
     return (
       <p key={key} className="m-0 whitespace-pre-line text-justify">
-        {b.text}
+        {linkStart >= 0 && b.href?.startsWith('https://') ? (
+          <>
+            {b.text.slice(0, linkStart)}
+            <a href={b.href} target="_blank" rel="noopener noreferrer" className="text-q-navy underline underline-offset-4">{b.linkText}</a>
+            {b.text.slice(linkStart + b.linkText.length)}
+          </>
+        ) : b.text}
       </p>
     )
   })
